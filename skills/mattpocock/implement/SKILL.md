@@ -30,3 +30,26 @@ Implement one spec or agent-ready ticket through the OMO specialist lanes.
 6. Commit only when the user explicitly requested a commit. Delegate that step
    to `git-commit`; otherwise leave the verified working tree uncommitted and
    report its state.
+7. For ticket-backed work, re-read every acceptance criterion after
+   implementation. Mark only machine-verifiable criteria supported by current
+   test, typecheck, build, or inspection evidence as complete. Leave human-only
+   and unverified criteria incomplete. Update only the implemented ticket;
+   never modify or close its parent issue.
+8. Keep the ticket open and prepare a human-verification handoff containing:
+   - the implemented ticket and resulting working-tree or commit state;
+   - each acceptance criterion with its verification evidence;
+   - exact manual verification steps;
+   - remaining risks, limitations, or unverified behavior.
+   Move the ticket to the configured equivalent of
+   `awaiting-human-verification` only when that state already exists. Do not
+   invent a new tracker state or label.
+9. Ask the user to perform final verification and explicitly approve or reject
+   closing the specific ticket. Stop before closing it. Passing automated
+   checks, completing code review, creating a commit, silence, elapsed time, or
+   a prior general instruction to finish does not count as approval.
+10. Close the ticket or move it to the configured completed state only after
+    the user explicitly confirms that final human verification passed. Then
+    mark the human-verified criteria complete and report the closure. If the
+    user rejects verification, keep the ticket open, record the failed
+    criterion, address the feedback, rerun the affected evidence path and code
+    review, and request human verification again.

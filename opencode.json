@@ -38,9 +38,43 @@
   },
   "plugin": [
     "opencode-direnv",
-    "@chikage0o0/opencode-dcp@3.1.14",
-    "oh-my-opencode-slim@2.2.8"
+    "oh-my-opencode-slim@2.2.8",
+    "./plugins/better-compact/index.ts"
   ],
+  "provider": {
+    "openai": {
+      "models": {
+        "gpt-5.6-sol": {
+          "limit": {
+            "context": 272000,
+            "output": 128000
+          }
+        },
+        "gpt-5.6-luna": {
+          "limit": {
+            "context": 272000,
+            "output": 128000
+          }
+        }
+      }
+    },
+    "zhipuai-coding-plan": {
+      "models": {
+        "glm-5.2": {
+          "limit": {
+            "context": 272000,
+            "output": 131072
+          }
+        },
+        "glm-4.7": {
+          "limit": {
+            "context": 204800,
+            "output": 131072
+          }
+        }
+      }
+    }
+  },
   "mcp": {
     "codegraph": {
       "type": "local",

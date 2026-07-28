@@ -73,11 +73,6 @@
           "verification-before-completion"
         ],
         "mcps": ["codegraph","context7"]
-      },
-      "git-commit": {
-        "model": "zhipuai-coding-plan/glm-5.2",
-        "variant": "default",
-        "skills": []
       }
     }
   },
