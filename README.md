@@ -61,6 +61,7 @@ Council 仅建议手动用于高价值分歧决策。默认并行比较 `sol/max
 - `plugins/rtk.ts`：通过 RTK 压缩 Shell 输出。
 - `plugins/title-alert.ts`：任务标题与通知。
 - `plugins/windows-git-env.ts`：Windows 下发现 Git for Windows 并设置 Bash/Path。
+- `plugins/wait-for-user-stop.ts`：在 `wait_for_user` 完成后终止当前 agent loop，避免同一等待请求被连续调用。
 - `@chikage0o0/opencode-dcp@3.1.14`：按 session 管理上下文压缩，命令为 `/dcp`、`/dcp-compress`。
 
 旧的 `plugins/background-jobs.ts`、`lib/background-jobs.ts`、对应测试和 `prompts/agents/` 已移除。后台任务状态、取消和完成通知由 OpenCode 原生 background subagents 与 `oh-my-opencode-slim` 处理。
@@ -72,7 +73,7 @@ opencode --version
 opencode debug config
 opencode agent list --pure
 opencode mcp list
-bunx oh-my-opencode-slim@latest doctor
+bunx oh-my-opencode-slim@1.1.2 doctor
 bun test
 ```
 

@@ -38,7 +38,8 @@
   },
   "plugin": [
     "opencode-direnv",
-    "oh-my-opencode-slim@2.2.8",
+    "oh-my-opencode-slim@1.1.2",
+    "./plugins/wait-for-user-stop.ts",
     "./plugins/better-compact/index.ts"
   ],
   "provider": {
