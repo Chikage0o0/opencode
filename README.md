@@ -43,12 +43,14 @@ Council 仅建议手动用于高价值分歧决策。默认并行比较 `sol/max
 ## Skills 与 MCP 分配
 
 - `orchestrator`：允许本地 Matt 工作流和 `test-suite-cleanup`；屏蔽 OMO Slim 自带工作流及专家执行 Skill；MCP 仅 `codegraph`。
-- `oracle`：代码审查、架构设计、测试反模式审计和 Web 性能；测试审计使用 `test-anti-patterns` 与 `test-analysis-extensions`；MCP 为 `codegraph`、`chrome-devtools`、`websearch`。
-- `librarian`：无本地实现 Skill；MCP 为 `websearch`、`context7`、`gh_grep`。
+- `oracle`：代码审查、架构设计、测试反模式审计和 Web 性能；测试审计使用 `test-anti-patterns` 与 `test-analysis-extensions`；MCP 为 `codegraph`、`chrome-devtools`。
+- `librarian`：无本地实现 Skill；MCP 为 `context7`、`grep_app`。
 - `explorer`：无 Skill；MCP 仅 `codegraph`。
 - `designer`：前端设计、Svelte、shadcn-svelte、Web 性能；MCP 为 `codegraph`、`chrome-devtools`。
 - `fixer`：TDD、冲突处理、限定范围的测试质量修复、Svelte 与 shadcn-svelte；MCP 为 `codegraph`、`context7`。
 - `council`：代码审查与架构设计；不挂载外部 MCP。
+
+OMO Slim 内置 `websearch`（Exa）已通过根级 `disabled_mcps` 全局禁用。外部网页检索改由 `opencode-websearch` 注册的 `web-search` 工具完成。
 
 ## OpenSpec 与 Deepwork
 
@@ -63,6 +65,7 @@ Council 仅建议手动用于高价值分歧决策。默认并行比较 `sol/max
 - `plugins/windows-git-env.ts`：Windows 下发现 Git for Windows 并设置 Bash/Path。
 - `plugins/wait-for-user-stop.ts`：在 `wait_for_user` 完成后终止当前 agent loop，避免同一等待请求被连续调用。
 - `@chikage0o0/opencode-dcp@3.1.14`：按 session 管理上下文压缩，命令为 `/dcp`、`/dcp-compress`。
+- `opencode-websearch@0.6.0`：使用当前模型的原生搜索能力，注册全局 `web-search` 工具。使用 ChatGPT/Codex 订阅搜索前，需通过 `/connect` 为 OpenAI 建立 ChatGPT OAuth；仅有 `OPENAI_API_KEY` 时会走 OpenAI API 计费。
 
 旧的 `plugins/background-jobs.ts`、`lib/background-jobs.ts`、对应测试和 `prompts/agents/` 已移除。后台任务状态、取消和完成通知由 OpenCode 原生 background subagents 与 `oh-my-opencode-slim` 处理。
 

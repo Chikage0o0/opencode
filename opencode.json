@@ -40,7 +40,8 @@
     "opencode-direnv",
     "oh-my-opencode-slim@1.1.2",
     "./plugins/wait-for-user-stop.ts",
-    "./plugins/better-compact/index.ts"
+    "./plugins/better-compact/index.ts",
+    "opencode-websearch@0.6.0"
   ],
   "provider": {
     "openai": {
